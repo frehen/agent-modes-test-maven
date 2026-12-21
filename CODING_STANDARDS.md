@@ -10,7 +10,7 @@
 ## Tests
 
 - Repository tests: `@DataJpaTest` against Postgres from Testcontainers (`TestcontainersConfiguration`, `@ServiceConnection`), never an in-memory database.
-- Web tests: `@WebMvcTest` with the repository mocked (`@MockitoBean`).
+- Web tests: `@WebMvcTest` with `MockMvcTester` and the repository mocked (`@MockitoBean`).
 - Test names say the behaviour (`listsNotes`, not `test1`). AssertJ for assertions.
 - The check (see `AGENTS.md`) passes before every push. It needs Docker.
 

@@ -15,6 +15,11 @@ if ! printf '%s\n' "$subject" | grep -Eq "^($types)(\([a-z0-9._/-]+\))?!?: [^ ]"
   exit 1
 fi
 
+if printf '%s\n' "$subject" | grep -Eq '^[^:]*: [A-Z]|\.$'; then
+  echo "commit-msg: start the subject in lower case and end it without a full stop: $subject" >&2
+  exit 1
+fi
+
 if [ "${#subject}" -gt 72 ]; then
   echo "commit-msg: subject is ${#subject} characters, at most 72: $subject" >&2
   exit 1
