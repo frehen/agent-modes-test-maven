@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Notes</title>
+</head>
+<body>
+  <h1>Notes</h1>
+  <ul id="notes"></ul>
+  <script>
+    fetch('/api/notes')
+      .then((response) => response.json())
+      .then((notes) => {
+        const list = document.getElementById('notes');
+        for (const note of notes) {
+          const item = document.createElement('li');
+          item.textContent = note.text;
+          list.append(item);
+        }
+      });
+  </script>
+</body>
+</html>

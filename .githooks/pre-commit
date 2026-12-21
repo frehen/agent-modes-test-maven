@@ -1,0 +1,3 @@
+#!/bin/sh
+# Fast checks only: the full check is `./mvnw verify`.
+exec ./mvnw --quiet test-compile

@@ -1,0 +1,5 @@
+// agent-modes project file: the three test repos share the Keychain item
+// agent-github-agent-modes-test, a PAT limited to them.
+{
+  "tokenGroup": "agent-modes-test",
+}
